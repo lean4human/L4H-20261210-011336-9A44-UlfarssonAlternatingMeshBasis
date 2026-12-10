@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At k = 0 there is one empty permutation and one grid cell. The shading can be empty or can contain that cell.",
+      "clause": "mesh-pattern-domain",
+      "conclusion": "The record type retains the underlying permutation and the specified shading as independent data for every length.",
+      "definitions": "The order-preserving relabeling between one-based positions and Fin k keeps the permutation, and Fin (k + 1) indexes zero through k.",
+      "dependencies": "The data use natural numbers, finite ordered types, permutations and sets from Lean and Mathlib.",
+      "hypotheses": "The source allows an arbitrary shading subset, which is exactly the Set field in Pattern.",
+      "nonvacuity": "Each finite length has an identity permutation and admits empty and full shading, so the pattern domain is inhabited.",
+      "quantifiers": "A pattern carries an arbitrary natural length k, a permutation at that length, and a set of cells on the whole grid.",
+      "scope_and_credit": "The paper uses Brändén–Claesson mesh patterns on pp. 3 and 5, and the fixed TrureTuring module supplies the same record fields.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When the host length is smaller there is no embedding. When all points are selected the shaded-cell test has no unselected points.",
+      "clause": "mesh-occurrence",
+      "conclusion": "The relative-order equivalence and the exclusion of each shaded cell jointly define occurrence in the host permutation.",
+      "definitions": "The two filtered cardinalities count selected positions strictly to the left and selected values strictly below the ambient value.",
+      "dependencies": "The definition uses finite ordered embeddings, permutation evaluation, set membership and finite cardinality.",
+      "hypotheses": "The host and the underlying pattern are permutations, and the order embedding supplies the required increasing distinct positions.",
+      "nonvacuity": "Selecting all positions in the underlying permutation gives an occurrence there, with the cell condition satisfied for every shading.",
+      "quantifiers": "Occurrence existentially chooses an increasing embedding. It tests every pair of selected indices and every unselected ambient position.",
+      "scope_and_credit": "The selection follows the definitions on p. 2. Shaded cells follow pp. 3 and 5 and the corresponding fixed TrureTuring definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty host is in the domain. Its containment of a length-zero pattern is evaluated by the same occurrence rule.",
+      "clause": "avoidance",
+      "conclusion": "Membership in Av P holds exactly when the host has no occurrence of any pattern belonging to P.",
+      "definitions": "Av is a subset of the dependent sum of permutations. Its defining predicate negates Occurs for every member of P.",
+      "dependencies": "Avoidance uses the frozen Occurs predicate and the dependent sum that records each permutation length.",
+      "hypotheses": "The pattern set belongs to the mesh-pattern domain and may be infinite. The definition imposes no bound on host length.",
+      "nonvacuity": "An empty pattern set yields the entire host domain, while a set containing a pattern excludes its underlying host permutation.",
+      "quantifiers": "For each length-tagged permutation, the predicate ranges over every pattern belonging to the arbitrary set P.",
+      "scope_and_credit": "The definition is Ulfarsson’s Av notation on p. 2 with the mesh occurrence convention used in Conjecture 2.4.2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The equal subset Q = P is allowed and satisfies the condition. Infinite pattern sets are allowed by the same definition.",
+      "clause": "basis-minimality",
+      "conclusion": "The condition Q = P for all qualifying subsets is equivalent to the frozen exclusion of proper subsets with that avoidance set.",
+      "definitions": "IsBasis conjoins equality of avoidance sets with inclusion-minimality, expressed by requiring each such Q to equal P.",
+      "dependencies": "Minimality uses the frozen Av definition, set equality and subset over the full pattern type.",
+      "hypotheses": "The first conjunct gives Av P = A. The second uses exactly Q ⊆ P and the same equality Av Q = A.",
+      "nonvacuity": "Fully shaded odd patterns give a basis because each excludes precisely its own underlying permutation, by the registered full-occurrence lemma.",
+      "quantifiers": "For each candidate P the minimality clause tests every subset Q of P with the same avoidance set.",
+      "scope_and_credit": "Section 2 on p. 2 gives the basis condition. The frozen goal retains it as the antecedent of Conjecture 2.4.2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Length zero is explicit in the source definitions. The empty permutation has sign one and belongs to Alt.",
+      "clause": "alternating-union",
+      "conclusion": "Alt contains exactly the even permutations of all lengths and instantiates A in the hypothesis of the frozen claim.",
+      "definitions": "At each length the alternating subgroup consists of the permutations with sign one, which is the predicate defining Alt.",
+      "dependencies": "The Lean predicate uses Mathlib permutation sign on Fin n and stores host length in the dependent sum.",
+      "hypotheses": "Length determines the ordered underlying set. The order-preserving relabeling preserves permutation sign.",
+      "nonvacuity": "Every length contributes its identity permutation to Alt. The transposition at length two gives an odd permutation outside Alt.",
+      "quantifiers": "The source union includes each natural length. Lean quantifies through the dependent sum of all finite permutations.",
+      "scope_and_credit": "The alternating-subgroups paragraph on pp. 7–8 fixes A. The paper’s p. 2 permits the empty permutation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At lengths zero and one all permutations are even, so both lengths contribute no patterns on the right. There is no upper cutoff.",
+      "clause": "universal-basis-equality",
+      "conclusion": "The equality has both inclusions. Every member of P must be fully shaded and odd, and every such pattern must belong to P.",
+      "definitions": "Full shading is q.R = Set.univ on both Fin (k + 1) axes. Sign different from one identifies precisely an odd permutation.",
+      "dependencies": "The claim uses the frozen pattern, occurrence, avoidance, basis and alternating definitions. The fixed result has the same claim body.",
+      "hypotheses": "The sole antecedent is IsBasis Alt P, supplying avoidance equality and inclusion-minimality as in the frozen prose.",
+      "nonvacuity": "The full-occurrence lemma identifies the pattern class on the right as a genuine basis. Each odd permutation witnesses the necessity of its pattern.",
+      "quantifiers": "The outer universal ranges over all sets P of mesh patterns. A pattern on the right carries its own unrestricted natural length.",
+      "scope_and_credit": "Ulfarsson posed Conjecture 2.4.2 in the 2024 paper. TrureTuring proved the universally quantified assertion in the fixed result declaration.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9be3f24d0c365aab2229a4f31444753355b7e4fdc88165866c725d9c3f2245f1",
+  "repository": "lean4human/L4H-20261210-011336-9A44-UlfarssonAlternatingMeshBasis",
+  "reviewer_operation": "site-review-fjImVOhr56NZduIJxUZ9NauBMyKbD-p_YWVpkhpJfQI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Conjecture 2.4.2 is one implication about every basis of the union of the alternating subgroups. Pages 2–3 and Fig. 1 supply the permutation, occurrence, avoidance and basis conventions. The frozen README and the Lean clauses retain each of those conventions, the full length range, the basis antecedent and both directions of the stated set equality. The algorithm observations on pp. 7–8 motivate the question, and the fixed upstream declaration proves the same frozen claim.",
+  "source_digest": "002bd0fadc218ccc03123a09292cc13fe0a5d6c738117294cb61ecdcef727896",
+  "target_id": "proposition"
+}
