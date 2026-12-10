@@ -24,6 +24,30 @@
           "value": "该猜想确定了所有长度的偶置换的网格模式基，并解释了 BiSC 在这一情形下为何只找出完全着色的禁用模式。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty permutation is included and even. The target defines the length-zero mesh grid with its single cell. Length zero and length one contribute no odd permutations.",
+        "correspondence": {
+          "conclusion": "The Lean conclusion is a set equality with the patterns whose shading covers the full grid and whose underlying permutation has sign different from one.",
+          "correspondence": "Relabeling the source domain from one-based to zero-based leaves order and parity unchanged. The natural length tags identify the source union, and Fin (k + 1) directly indexes the shading grid.",
+          "definitions": "The source occurrence test uses an increasing positional selection, relative order of the selected values and exclusion of unselected points in shaded grid cells. Av avoids every member of the set.",
+          "hypotheses": "The arbitrary pattern set P is a basis for A. Its avoidance set equals A and each subset with this avoidance set must be P itself.",
+          "reviewer": "site-review-fjImVOhr56NZduIJxUZ9NauBMyKbD-p_YWVpkhpJfQI",
+          "scope": "The statement covers all finite lengths, shadings and mesh-pattern sets from Conjecture 2.4.2. Ulfarsson is the proposer and the fixed TrureTuring result is the later proof.",
+          "source_statement": "In arXiv:2411.17778v1, §2.2, p. 8, Conjecture 2.4.2 takes a basis of the union of alternating subgroups and identifies it with all fully shaded odd permutations."
+        },
+        "dependencies": "Target.lean imports three Mathlib modules for permutation sign and finite types. The accompanying solution uses the fixed TrureTuring result through a structure equivalence and carries basis minimality under its set correspondence.",
+        "domains": "Lean uses all finite permutations in a dependent sum over natural lengths and all sets of mesh patterns built from finite permutations with arbitrary shading.",
+        "evidence": {
+          "audit_sha256": "27bcbf8bbfc0f82c98d9aa0916f211a91a261c29a1480d5cf193e7a9a0513d1a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9be3f24d0c365aab2229a4f31444753355b7e4fdc88165866c725d9c3f2245f1"
+        },
+        "nonvacuity": "The registered full-occurrence lemma gives occurrence of a fully shaded pattern exactly in its own underlying host permutation. The set of fully shaded odd permutations therefore has avoidance set A, and removing any such pattern admits its odd host.",
+        "preparer": "site-publication-de995404fc872a531bd045f8b6ca12440b2d5206",
+        "reviewer": "site-review-fjImVOhr56NZduIJxUZ9NauBMyKbD-p_YWVpkhpJfQI",
+        "source_sha256": "002bd0fadc218ccc03123a09292cc13fe0a5d6c738117294cb61ecdcef727896",
+        "target_digest": "f33cbf703fc1a9f79fff22bf10ea93048206a335f56f885ce8c732d231080e85"
+      },
       "source": {
         "authors": [
           "Henning Ulfarsson"
@@ -34,7 +58,7 @@
         "revision": "de995404fc872a531bd045f8b6ca12440b2d5206",
         "sha256": "002bd0fadc218ccc03123a09292cc13fe0a5d6c738117294cb61ecdcef727896"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f33cbf703fc1a9f79fff22bf10ea93048206a335f56f885ce8c732d231080e85"
     }
   }
